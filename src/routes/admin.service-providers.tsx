@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppShell, Card, Button } from "@/components/app-shell";
 import {
@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import {
   fetchServiceProviders,
+  fetchServiceProvidersCount,
   updateServiceProvider,
   deleteServiceProvider,
   updateServiceProviderStatus,
@@ -118,6 +119,8 @@ function AdminServiceProvidersPage() {
   const [editAddress, setEditAddress] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [pendingProviderId, setPendingProviderId] = useState<string | null>(null);
+  const statusLock = useRef(false);
 
   const isActiveParam =
     statusFilter === "active"
@@ -158,6 +161,12 @@ function AdminServiceProvidersPage() {
       }),
     staleTime: 20_000,
     retry: 1,
+  });
+
+  const { data: providerCount, isLoading: isCountLoading, isError: isCountError } = useQuery({
+    queryKey: ["admin-sp-count"],
+    queryFn: fetchServiceProvidersCount,
+    staleTime: 20_000,
   });
 
   const providers = data?.data ?? [];
@@ -211,6 +220,7 @@ function AdminServiceProvidersPage() {
       });
       toast.success("Service provider updated successfully");
       queryClient.invalidateQueries({ queryKey: ["admin-sp-list"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-sp-count"] });
       setSelectedEditProvider(null);
     } catch (err: any) {
       toast.error(err.message || "Failed to update service provider");
@@ -226,6 +236,7 @@ function AdminServiceProvidersPage() {
       await deleteServiceProvider(selectedDeleteProvider._id);
       toast.success("Service provider deleted successfully");
       queryClient.invalidateQueries({ queryKey: ["admin-sp-list"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-sp-count"] });
       setSelectedDeleteProvider(null);
     } catch (err: any) {
       toast.error(err.message || "Failed to delete service provider");
@@ -235,6 +246,9 @@ function AdminServiceProvidersPage() {
   };
 
   const handleToggleApproval = async (provider: ServiceProvider) => {
+    if (statusLock.current) return;
+    statusLock.current = true;
+    setPendingProviderId(provider._id);
     const next = !provider.isApproved;
     try {
       await updateServiceProviderStatus(provider._id, { isApproved: next });
@@ -244,10 +258,16 @@ function AdminServiceProvidersPage() {
       queryClient.invalidateQueries({ queryKey: ["admin-sp-list"] });
     } catch (err: any) {
       toast.error(err.message || "Failed to update approval status");
+    } finally {
+      statusLock.current = false;
+      setPendingProviderId(null);
     }
   };
 
   const handleToggleActive = async (provider: ServiceProvider) => {
+    if (statusLock.current) return;
+    statusLock.current = true;
+    setPendingProviderId(provider._id);
     const next = !provider.isActive;
     try {
       await updateServiceProviderStatus(provider._id, { isActive: next });
@@ -257,6 +277,9 @@ function AdminServiceProvidersPage() {
       queryClient.invalidateQueries({ queryKey: ["admin-sp-list"] });
     } catch (err: any) {
       toast.error(err.message || "Failed to update active status");
+    } finally {
+      statusLock.current = false;
+      setPendingProviderId(null);
     }
   };
 
@@ -265,6 +288,12 @@ function AdminServiceProvidersPage() {
       title="Service Providers Console"
       subtitle="Complete management for all service providers registered on the Versal Axis platform."
     >
+      <Card className="mb-6 border border-border p-4 shadow-xs">
+        <p className="text-xs font-medium text-muted-foreground">Total service providers</p>
+        <p className="mt-1 text-2xl font-semibold text-foreground" role="status">
+          {isCountLoading ? "Loading..." : isCountError ? "Unavailable" : providerCount?.count ?? "—"}
+        </p>
+      </Card>
       {/* Search and Filters */}
       <Card className="p-4 mb-6 shadow-xs border border-border">
         <div className="flex flex-col gap-3">
@@ -555,6 +584,7 @@ function AdminServiceProvidersPage() {
                       {/* Approval */}
                       <TableCell className="py-3.5">
                         <button
+                          disabled={pendingProviderId !== null}
                           onClick={() => handleToggleApproval(provider)}
                           title="Click to toggle approval"
                           className="focus:outline-none cursor-pointer"
@@ -574,6 +604,7 @@ function AdminServiceProvidersPage() {
                       {/* Active Status */}
                       <TableCell className="py-3.5">
                         <button
+                          disabled={pendingProviderId !== null}
                           onClick={() => handleToggleActive(provider)}
                           title="Click to toggle status"
                           className="focus:outline-none cursor-pointer"
