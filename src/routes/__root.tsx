@@ -87,7 +87,8 @@ function RootComponent() {
 
   useEffect(() => {
     const token = localStorage.getItem("fixora_token");
-    if (!token && location.pathname !== "/login") {
+    const publicPaths = ["/login", "/forgot-password", "/reset-password"];
+    if (!token && !publicPaths.includes(location.pathname)) {
       navigate({ to: "/login" });
     } else if (token && location.pathname === "/login") {
       navigate({ to: "/" });

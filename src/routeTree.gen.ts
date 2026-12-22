@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as BroadcastRouteImport } from './routes/broadcast'
 import { Route as CompaniesRouteImport } from './routes/companies'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PaymentsRouteImport } from './routes/payments'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as QuotationsRouteImport } from './routes/quotations'
 import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RfqRouteImport } from './routes/rfq'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SupportRouteImport } from './routes/support'
@@ -48,6 +50,11 @@ const CompaniesRoute = CompaniesRouteImport.update({
   path: '/companies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -71,6 +78,11 @@ const QuotationsRoute = QuotationsRouteImport.update({
 const ReportsRoute = ReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RfqRoute = RfqRouteImport.update({
@@ -126,11 +138,13 @@ export interface FileRoutesByFullPath {
   '/awards': typeof AwardsRoute
   '/broadcast': typeof BroadcastRoute
   '/companies': typeof CompaniesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payments': typeof PaymentsRoute
   '/projects': typeof ProjectsRoute
   '/quotations': typeof QuotationsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rfq': typeof RfqRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
@@ -146,11 +160,13 @@ export interface FileRoutesByTo {
   '/awards': typeof AwardsRoute
   '/broadcast': typeof BroadcastRoute
   '/companies': typeof CompaniesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payments': typeof PaymentsRoute
   '/projects': typeof ProjectsRoute
   '/quotations': typeof QuotationsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rfq': typeof RfqRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
@@ -167,11 +183,13 @@ export interface FileRoutesById {
   '/awards': typeof AwardsRoute
   '/broadcast': typeof BroadcastRoute
   '/companies': typeof CompaniesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payments': typeof PaymentsRoute
   '/projects': typeof ProjectsRoute
   '/quotations': typeof QuotationsRoute
   '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rfq': typeof RfqRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
@@ -189,11 +207,13 @@ export interface FileRouteTypes {
     | '/awards'
     | '/broadcast'
     | '/companies'
+    | '/forgot-password'
     | '/login'
     | '/payments'
     | '/projects'
     | '/quotations'
     | '/reports'
+    | '/reset-password'
     | '/rfq'
     | '/settings'
     | '/support'
@@ -209,11 +229,13 @@ export interface FileRouteTypes {
     | '/awards'
     | '/broadcast'
     | '/companies'
+    | '/forgot-password'
     | '/login'
     | '/payments'
     | '/projects'
     | '/quotations'
     | '/reports'
+    | '/reset-password'
     | '/rfq'
     | '/settings'
     | '/support'
@@ -229,11 +251,13 @@ export interface FileRouteTypes {
     | '/awards'
     | '/broadcast'
     | '/companies'
+    | '/forgot-password'
     | '/login'
     | '/payments'
     | '/projects'
     | '/quotations'
     | '/reports'
+    | '/reset-password'
     | '/rfq'
     | '/settings'
     | '/support'
@@ -250,11 +274,13 @@ export interface RootRouteChildren {
   AwardsRoute: typeof AwardsRoute
   BroadcastRoute: typeof BroadcastRoute
   CompaniesRoute: typeof CompaniesRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   PaymentsRoute: typeof PaymentsRoute
   ProjectsRoute: typeof ProjectsRoute
   QuotationsRoute: typeof QuotationsRoute
   ReportsRoute: typeof ReportsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RfqRoute: typeof RfqRoute
   SettingsRoute: typeof SettingsRoute
   SupportRoute: typeof SupportRoute
@@ -296,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompaniesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -329,6 +362,13 @@ declare module '@tanstack/react-router' {
       path: '/reports'
       fullPath: '/reports'
       preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rfq': {
@@ -402,11 +442,13 @@ const rootRouteChildren: RootRouteChildren = {
   AwardsRoute: AwardsRoute,
   BroadcastRoute: BroadcastRoute,
   CompaniesRoute: CompaniesRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   PaymentsRoute: PaymentsRoute,
   ProjectsRoute: ProjectsRoute,
   QuotationsRoute: QuotationsRoute,
   ReportsRoute: ReportsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RfqRoute: RfqRoute,
   SettingsRoute: SettingsRoute,
   SupportRoute: SupportRoute,

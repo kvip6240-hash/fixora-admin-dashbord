@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, forwardRef } from "react";
 import { Eye, EyeOff, Loader2, AlertCircle, Building2 } from "lucide-react";
 import { buildApiUrl, getApiBaseUrl } from "@/lib/api";
@@ -199,12 +199,12 @@ function LoginPage() {
                 <div className="space-y-1.5 relative">
                   <div className="flex items-center justify-between">
                     <label className="text-sm font-medium text-foreground">Password</label>
-                    <a
-                      href="#"
+                    <Link
+                      to="/forgot-password"
                       className="text-xs font-medium text-primary hover:underline hover:text-primary/80 transition-colors"
                     >
                       Forgot password?
-                    </a>
+                    </Link>
                   </div>
                   <div className="relative">
                     <input
